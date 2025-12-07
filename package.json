@@ -1,0 +1,23 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "concurrently \"node server.js\" \"node watcher.js\" \"node msg91_watcher.js\"",
+    "server": "node server.js",
+    "watcher": "node watcher.js",
+    "msg": "node msg91_watcher.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "axios": "^1.13.2",
+    "chokidar": "^4.0.3",
+    "concurrently": "^9.2.1",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "multer": "^2.0.2",
+    "unzipper": "^0.12.3",
+    "xlsx": "^0.18.5"
+  }
+}
