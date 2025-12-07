@@ -14,6 +14,10 @@ const PORT = 3000;
 
 app.use(cors());
 
+app.get("/", (req, res) => {
+  res.send("Backend is running! You can upload files to /upload");
+});
+
 const UPLOAD_FOLDER = path.join(__dirname, "Borivali_uploads");
 if (!fs.existsSync(UPLOAD_FOLDER)) fs.mkdirSync(UPLOAD_FOLDER);
 
@@ -54,7 +58,7 @@ app.post("/upload", upload.single("zipFile"), async (req, res) => {
     const tempExtractPath = path.join(UPLOAD_FOLDER, "__temp_unzip__");
     if (!fs.existsSync(tempExtractPath)) fs.mkdirSync(tempExtractPath);
 
-    await Promise.all(directory.files.map(file => 
+    await Promise.all(directory.files.map(file =>
       file.stream().pipe(fs.createWriteStream(path.join(tempExtractPath, file.path)))
     ));
 
